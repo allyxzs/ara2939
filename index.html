@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2939 · Home Guardian · Routine</title><meta name="description" content="Simple daily blocks that keep home and mind in order.">
+<style>
+:root{--c:#0f766e;--soft:#f0fdfa}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.bar{height:14px;background:#e7e5e4;border-radius:7px;overflow:hidden}.bar div{height:100%;background:var(--c)}
+</style></head><body class="layout4">
+<header><div class="icon">⏰</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="routine"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2939 · <a href="https://allyxzs.github.io/ara2999/" id="home"></a></footer>
+<script>
+const D={"num": 2939, "role": 4, "theme": "routine", "kind": "checklist", "content": {"facts": [{"en": "Repeating an action in the same context, such as after breakfast, makes it easier to become automatic than relying on motivation alone.", "es": "Repetir una acción en el mismo contexto, como después del desayuno, facilita que se vuelva automática en lugar de depender solo de la motivación.", "pt": "Repetir uma ação no mesmo contexto, como depois do café da manhã, facilita que ela se torne automática, em vez de depender só da motivação."}, {"en": "Making the bed takes only a few minutes and gives the bedroom an immediately tidier look, which many people find calming.", "es": "Hacer la cama lleva solo unos minutos y da al dormitorio un aspecto más ordenado al instante, lo que a muchas personas les resulta tranquilizador.", "pt": "Arrumar a cama leva só alguns minutos e deixa o quarto com aparência mais organizada na hora, o que muita gente acha tranquilizante."}, {"en": "Planning the day's top priorities in the morning reduces decision fatigue later, because choices are made once instead of repeatedly.", "es": "Planificar las prioridades principales del día por la mañana reduce la fatiga de decisión más tarde, porque las elecciones se hacen una vez y no repetidamente.", "pt": "Planejar as principais prioridades do dia pela manhã reduz a fadiga de decisão mais tarde, porque as escolhas são feitas uma vez, e não repetidamente."}, {"en": "Short, regular movement breaks during the day help counter the stiffness and fatigue of sitting for long stretches.", "es": "Las pausas cortas y regulares de movimiento durante el día ayudan a contrarrestar la rigidez y el cansancio de estar sentado durante largos periodos.", "pt": "Pausas curtas e regulares de movimento durante o dia ajudam a combater a rigidez e o cansaço de ficar sentado por longos períodos."}, {"en": "A brief evening reset — dishes done, surfaces clear, clothes laid out — makes the next morning start faster and with less stress.", "es": "Un breve reinicio nocturno — platos lavados, superficies despejadas, ropa preparada — hace que la mañana siguiente empiece más rápido y con menos estrés.", "pt": "Um breve ritual noturno de organização — louça lavada, superfícies livres, roupa separada — faz a manhã seguinte começar mais rápido e com menos estresse."}, {"en": "Habits usually stick better when they start tiny: two minutes of tidying daily beats an occasional exhausting marathon clean.", "es": "Los hábitos suelen mantenerse mejor cuando empiezan pequeños: dos minutos de orden al día vencen a una limpieza maratón agotadora de vez en cuando.", "pt": "Hábitos costumam durar mais quando começam pequenos: dois minutos de arrumação por dia vencem uma faxina maratona exaustiva de vez em quando."}], "items": [{"amount": 10, "detail": {"en": "Open the curtains for daylight first; the made bed signals that the day has started.", "es": "Abre primero las cortinas para que entre la luz del día; la cama hecha señala que el día ha empezado.", "pt": "Abra as cortinas para a luz do dia primeiro; a cama arrumada sinaliza que o dia começou."}, "name": {"en": "Wake up and make the bed", "es": "Despertarse y hacer la cama", "pt": "Acordar e arrumar a cama"}}, {"amount": 20, "detail": {"en": "Eating calmly, away from the phone, makes it easier to notice hunger and fullness.", "es": "Comer con calma, lejos del teléfono, facilita notar el hambre y la saciedad.", "pt": "Comer com calma, longe do celular, facilita perceber a fome e a saciedade."}, "name": {"en": "Breakfast without screens", "es": "Desayuno sin pantallas", "pt": "Café da manhã sem telas"}}, {"amount": 10, "detail": {"en": "Write down the three most important tasks; keep the rest on a separate list.", "es": "Anota las tres tareas más importantes; deja el resto en una lista aparte.", "pt": "Anote as três tarefas mais importantes; deixe o resto numa lista separada."}, "name": {"en": "Plan the day", "es": "Planificar el día", "pt": "Planejar o dia"}}, {"amount": 30, "detail": {"en": "A brisk walk counts; choose something you enjoy so the block survives busy weeks.", "es": "Una caminata rápida cuenta; elige algo que disfrutes para que el bloque sobreviva a las semanas ocupadas.", "pt": "Uma caminhada rápida conta; escolha algo de que você goste para o bloco sobreviver às semanas corridas."}, "name": {"en": "Movement or exercise", "es": "Movimiento o ejercicio", "pt": "Movimento ou exercício"}}, {"amount": 15, "detail": {"en": "Set a timer and return everything to its place; stop when the timer ends, even if it is not perfect.", "es": "Pon un temporizador y devuelve todo a su sitio; para cuando termine el tiempo, aunque no quede perfecto.", "pt": "Programe um temporizador e devolva tudo ao seu lugar; pare quando o tempo acabar, mesmo que não esteja perfeito."}, "name": {"en": "Evening home reset", "es": "Reinicio nocturno de la casa", "pt": "Organização noturna da casa"}}, {"amount": 15, "detail": {"en": "Lay out clothes, check the calendar and pack your bag so the morning needs fewer decisions.", "es": "Prepara la ropa, revisa el calendario y haz la mochila para que la mañana exija menos decisiones.", "pt": "Separe a roupa, confira a agenda e arrume a bolsa para a manhã exigir menos decisões."}, "name": {"en": "Prepare tomorrow", "es": "Preparar mañana", "pt": "Preparar o amanhã"}}], "name": {"en": "Routine", "es": "Rutina", "pt": "Rotina"}, "quiz": [{"answer": 0, "options": [{"en": "Linking it to the same moment every day, such as after breakfast", "es": "Vincularlo al mismo momento cada día, como después del desayuno", "pt": "Ligá-lo ao mesmo momento todos os dias, como depois do café da manhã"}, {"en": "Doing it only when motivation is high", "es": "Hacerlo solo cuando la motivación es alta", "pt": "Fazê-lo só quando a motivação estiver alta"}, {"en": "Starting with the hardest possible version", "es": "Empezar por la versión más difícil posible", "pt": "Começar pela versão mais difícil possível"}], "q": {"en": "What makes a new habit easier to keep?", "es": "¿Qué hace que un hábito nuevo sea más fácil de mantener?", "pt": "O que torna um hábito novo mais fácil de manter?"}}, {"answer": 1, "options": [{"en": "It guarantees everything will go as planned", "es": "Garantiza que todo saldrá como se planeó", "pt": "Isso garante que tudo sairá como planejado"}, {"en": "It reduces later decision fatigue", "es": "Reduce la fatiga de decisión más tarde", "pt": "Isso reduz a fadiga de decisão mais tarde"}, {"en": "It replaces the need to sleep well", "es": "Sustituye la necesidad de dormir bien", "pt": "Isso substitui a necessidade de dormir bem"}], "q": {"en": "Why plan the day's priorities in the morning?", "es": "¿Por qué planificar las prioridades del día por la mañana?", "pt": "Por que planejar as prioridades do dia pela manhã?"}}, {"answer": 2, "options": [{"en": "Leaving dishes and clothes for the morning rush", "es": "Dejar los platos y la ropa para el apuro de la mañana", "pt": "Deixar louça e roupa para a correria da manhã"}, {"en": "Checking messages until the last minute in bed", "es": "Revisar mensajes hasta el último minuto en la cama", "pt": "Ver mensagens até o último minuto na cama"}, {"en": "A short reset: dishes done, surfaces clear, clothes laid out", "es": "Un breve reinicio: platos lavados, superficies despejadas, ropa preparada", "pt": "Um breve ritual de organização: louça lavada, superfícies livres, roupa separada"}], "q": {"en": "Which evening habit most helps the next morning?", "es": "¿Qué hábito nocturno ayuda más a la mañana siguiente?", "pt": "Qual hábito noturno mais ajuda a manhã seguinte?"}}], "tagline": {"en": "Simple daily blocks that keep home and mind in order.", "es": "Bloques diarios simples que mantienen la casa y la mente en orden.", "pt": "Blocos diários simples que mantêm a casa e a mente em ordem."}, "terms": [{"def": {"en": "Attaching a new habit to an existing one, such as stretching right after brushing your teeth.", "es": "Unir un hábito nuevo a uno ya existente, como estirar justo después de lavarte los dientes.", "pt": "Ligar um hábito novo a um já existente, como alongar logo depois de escovar os dentes."}, "term": {"en": "Habit stacking", "es": "Encadenamiento de hábitos", "pt": "Empilhamento de hábitos"}}, {"def": {"en": "A short, timed tidy-up that returns a space to its ready-to-use state.", "es": "Una recogida corta y cronometrada que devuelve un espacio a su estado listo para usar.", "pt": "Uma arrumação curta e cronometrada que devolve um espaço ao estado pronto para uso."}, "term": {"en": "Reset", "es": "Reinicio", "pt": "Ritual de organização"}}, {"def": {"en": "The drop in decision quality after making many choices; routines reduce the number needed.", "es": "La caída en la calidad de las decisiones tras hacer muchas elecciones; las rutinas reducen la cantidad necesaria.", "pt": "A queda na qualidade das decisões depois de fazer muitas escolhas; rotinas reduzem a quantidade necessária."}, "term": {"en": "Decision fatigue", "es": "Fatiga de decisión", "pt": "Fadiga de decisão"}}, {"def": {"en": "A stable daily event, like breakfast, used as the trigger for other habits.", "es": "Un evento diario estable, como el desayuno, usado como disparador de otros hábitos.", "pt": "Um evento diário estável, como o café da manhã, usado como gatilho para outros hábitos."}, "term": {"en": "Anchor habit", "es": "Hábito ancla", "pt": "Hábito âncora"}}], "unit": {"en": "min", "es": "min", "pt": "min"}}, "str": {"en": {"facts": "Home facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "total": "Total", "selected": "Selected", "glossary": "Key terms", "servings": "Servings / guests", "scaled": "Scaled amounts", "width": "Room width (m)", "length": "Room length (m)", "area": "Room area (m²):", "piece": "Piece", "share": "of the room", "lux": "Target light (lux)", "lumens": "Lumens needed (approx.):", "wake": "Wake-up time", "bedtimes": "Suggested bedtimes (90-min cycles + ~14 min to fall asleep):", "cycles": "cycles", "add": "Add", "item": "Item", "qty": "Qty", "price": "Price each", "records": "My records", "remove": "Remove", "grandTotal": "Estimated total:", "reference": "Reference list", "volume": "Home volume to pack (m³)", "boxVol": "Box volume (m³)", "boxes": "Boxes needed (approx.):", "goal": "Savings goal (BRL)", "months": "Months", "monthly": "Save per month:", "pagesLeft": "Pages left", "pagesDay": "Pages per day", "days": "Days to finish:", "finish": "Finish date (approx.):", "plan": "My plan", "generate": "Generate", "checklist": "Checklist", "logTitle": "Title", "logDetail": "Detail"}, "pt": {"facts": "Fatos da casa", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "total": "Total", "selected": "Selecionado", "glossary": "Termos-chave", "servings": "Porções / convidados", "scaled": "Quantidades ajustadas", "width": "Largura do cômodo (m)", "length": "Comprimento do cômodo (m)", "area": "Área do cômodo (m²):", "piece": "Móvel", "share": "do cômodo", "lux": "Luz desejada (lux)", "lumens": "Lúmens necessários (aprox.):", "wake": "Hora de acordar", "bedtimes": "Horários sugeridos para dormir (ciclos de 90 min + ~14 min para adormecer):", "cycles": "ciclos", "add": "Adicionar", "item": "Item", "qty": "Qtd.", "price": "Preço unitário", "records": "Meus registros", "remove": "Remover", "grandTotal": "Total estimado:", "reference": "Lista de referência", "volume": "Volume a embalar (m³)", "boxVol": "Volume da caixa (m³)", "boxes": "Caixas necessárias (aprox.):", "goal": "Meta de economia (R$)", "months": "Meses", "monthly": "Guardar por mês:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por dia", "days": "Dias para terminar:", "finish": "Data de término (aprox.):", "plan": "Meu plano", "generate": "Gerar", "checklist": "Checklist", "logTitle": "Título", "logDetail": "Detalhe"}, "es": {"facts": "Datos del hogar", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "total": "Total", "selected": "Seleccionado", "glossary": "Términos clave", "servings": "Porciones / invitados", "scaled": "Cantidades ajustadas", "width": "Ancho de la habitación (m)", "length": "Largo de la habitación (m)", "area": "Área de la habitación (m²):", "piece": "Mueble", "share": "de la habitación", "lux": "Luz deseada (lux)", "lumens": "Lúmenes necesarios (aprox.):", "wake": "Hora de despertar", "bedtimes": "Horarios sugeridos para dormir (ciclos de 90 min + ~14 min para dormirse):", "cycles": "ciclos", "add": "Añadir", "item": "Artículo", "qty": "Cant.", "price": "Precio unitario", "records": "Mis registros", "remove": "Quitar", "grandTotal": "Total estimado:", "reference": "Lista de referencia", "volume": "Volumen a embalar (m³)", "boxVol": "Volumen de la caja (m³)", "boxes": "Cajas necesarias (aprox.):", "goal": "Meta de ahorro (BRL)", "months": "Meses", "monthly": "Ahorrar por mes:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por día", "days": "Días para terminar:", "finish": "Fecha de fin (aprox.):", "plan": "Mi plan", "generate": "Generar", "checklist": "Lista", "logTitle": "Título", "logDetail": "Detalle"}}, "toolTitle": {"en": "Routine builder", "pt": "Construtor de rotina", "es": "Constructor de rutina"}, "roleNames": {"en": "Home Guardian", "pt": "Guardião da Casa", "es": "Guardián de la Casa"}};
+const NS='ara2939:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function glossary(){return `<h3>${S().glossary}</h3>`+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+function reference(){return `<h3>${S().reference}</h3>`+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='scale'){
+  const base=C().base||1;
+  el.innerHTML=`<label>${S().servings} <input id="n" type="number" value="${base}" min="1"></label><h3>${S().scaled}</h3><div id="out"></div>`+glossary();
+  const upd=()=>{const f=Math.max(1,+$('n').value||base)/base;
+   $('out').innerHTML=C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong>: ${num(i.amount*f)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')};
+  $('n').oninput=upd;upd();
+ }
+ else if(k==='checklist'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<h3>${S().checklist}</h3>`+C().items.map((i,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></label>`).join('')+
+  `<div class="bar"><div id="bar" style="width:0%"></div></div><p id="tot"></p><button id="gen">${S().generate}</button><div class="card" id="out"></div>`+glossary();
+  const upd=()=>{const sel=[...el.querySelectorAll('.ck:checked')];const tot=sel.reduce((a,y)=>a+C().items[y.value].amount,0);
+   $('bar').style.width=(sel.length/C().items.length*100)+'%';
+   $('tot').textContent=S().selected+': '+sel.length+'/'+C().items.length+' · '+S().total+': '+num(tot)+' '+C().unit[lang];
+   localStorage.setItem(NS+'plan',JSON.stringify(sel.map(y=>+y.value)))};
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=upd);upd();
+  $('gen').onclick=()=>{const sel=[...el.querySelectorAll('.ck:checked')].map(y=>C().items[y.value].name[lang]);
+   $('out').textContent=S().plan+': '+(sel.join(' → ')||'—')};
+ }
+ else if(k==='area'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} m²)</option>`).join('')}</select></label>
+  <div class="card" id="info"></div><p id="out"></p><div class="bar"><div id="bar" style="width:0%"></div></div>`+reference()+glossary();
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);const i=C().items[$('sel').value];
+   const pct=Math.min(100,i.amount/area*100);$('bar').style.width=pct+'%';
+   $('info').innerHTML=`<strong>${escH(i.name[lang])}</strong><br><small>${escH(i.detail[lang])}</small>`;
+   $('out').textContent=S().area+' '+num(area)+' · '+i.name[lang]+' = '+num(pct)+'% '+S().share};
+  ['w','l','sel'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='lumens'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} lux)</option>`).join('')}</select></label>
+  <label>${S().lux} <input id="lux" type="number" value="300" min="10" step="10"></label><p id="out"></p>`+reference()+glossary();
+  $('sel').onchange=()=>{$('lux').value=C().items[$('sel').value].amount;upd()};
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);
+   $('out').textContent=S().area+' '+num(area)+' · '+S().lumens+' '+num(Math.round(area*Math.max(10,+$('lux').value)))};
+  ['w','l','lux'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='sleep'){
+  el.innerHTML=`<label>${S().wake} <input id="wake" type="time" value="07:00"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const [h,m]=($('wake').value||'07:00').split(':').map(Number);const wake=h*60+m;
+   const opts=[6,5,4].map(c=>{let t=(wake-c*90-14)%1440;if(t<0)t+=1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' ('+c+' '+S().cycles+')'});
+   $('out').textContent=S().bedtimes+' '+opts.join(' · ')};
+  $('wake').oninput=upd;upd();
+ }
+ else if(k==='shopping'){
+  el.innerHTML=`<label>${S().item} <input id="t1"></label><label>${S().qty} <input id="t2" type="number" value="1" min="1"></label>
+  <label>${S().price} <input id="t3" type="number" value="0" min="0" step="0.01"></label><button id="add">${S().add}</button>
+  <h3>${S().records}</h3><ul id="list"></ul><p id="tot"></p>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> × ${r.q} — ${num(r.q*r.p)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('tot').textContent=S().grandTotal+' '+num(a.reduce((s,r)=>s+r.q*r.p,0));
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'shop',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   a.push({t:$('t1').value,q:Math.max(1,+$('t2').value||1),p:Math.max(0,+$('t3').value||0)});
+   localStorage.setItem(NS+'shop',JSON.stringify(a));$('t1').value='';draw()};
+  draw();
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().logTitle} <input id="t1"></label><label>${S().logDetail} <input id="t2"></label>
+  <button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,d:$('t2').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  draw();
+ }
+ else if(k==='boxes'){
+  el.innerHTML=`<label>${S().volume} <input id="vol" type="number" value="6" min="0.1" step="0.1"></label>
+  <label>${S().boxVol} <input id="bv" type="number" value="0.06" min="0.01" step="0.01"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().boxes+' '+Math.ceil(Math.max(0.1,+$('vol').value)/Math.max(0.01,+$('bv').value))};
+  $('vol').oninput=upd;$('bv').oninput=upd;upd();
+ }
+ else if(k==='savings'){
+  el.innerHTML=`<label>${S().goal} <input id="goal" type="number" value="3000" min="1"></label>
+  <label>${S().months} <input id="mo" type="number" value="12" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().monthly+' '+num(Math.max(1,+$('goal').value)/Math.max(1,+$('mo').value))};
+  $('goal').oninput=upd;$('mo').oninput=upd;upd();
+ }
+ else if(k==='reading'){
+  el.innerHTML=`<label>${S().pagesLeft} <input id="pl" type="number" value="240" min="1"></label>
+  <label>${S().pagesDay} <input id="pd" type="number" value="20" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const days=Math.ceil(Math.max(1,+$('pl').value)/Math.max(1,+$('pd').value));
+   const d=new Date(Date.now()+days*86400000);
+   $('out').textContent=S().days+' '+days+' · '+S().finish+' '+d.toLocaleDateString()};
+  $('pl').oninput=upd;$('pd').oninput=upd;upd();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
